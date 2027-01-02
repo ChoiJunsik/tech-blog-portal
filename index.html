@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech Blog Portal — 국내 빅테크 기술 블로그 모음</title>
+  <meta name="description" content="네이버, 라인(LY Corporation), 카카오 및 계열사, 토스, 당근, 우아한형제들 기술 블로그 아티클을 날짜별로 모아보는 포털" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1 class="site-title">Tech Blog Portal</h1>
+        <p class="site-subtitle">국내 빅테크 기술 블로그 아티클을 발행일(KST) 기준으로 모아봅니다.</p>
+      </div>
+      <div class="meta-stats" id="meta-stats" aria-live="polite">불러오는 중…</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="필터 및 검색">
+      <div class="search-row">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="제목, 요약, 태그, 카테고리, 작성자로 검색…"
+          autocomplete="off"
+          aria-label="아티클 검색"
+        />
+        <div class="lang-filter" role="group" aria-label="언어 필터">
+          <button type="button" class="chip active" data-lang="ALL">전체</button>
+          <button type="button" class="chip" data-lang="KR">KR</button>
+          <button type="button" class="chip" data-lang="EN">EN</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">회사 그룹</span>
+        <div class="chip-row" id="group-filters"></div>
+      </div>
+
+      <div class="filter-group" id="source-filter-wrap">
+        <span class="filter-label">소스 블로그</span>
+        <div class="chip-row" id="source-filters"></div>
+      </div>
+
+      <div class="filter-group" id="category-filter-wrap">
+        <span class="filter-label">기술 카테고리</span>
+        <div class="chip-row" id="category-filters"></div>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <span id="result-count"></span>
+      <button type="button" class="link-btn" id="reset-filters" hidden>필터 초기화</button>
+    </div>
+
+    <section id="timeline" class="timeline" aria-live="polite"></section>
+
+    <div class="load-more-wrap">
+      <button type="button" id="load-more-btn" class="load-more-btn" hidden>더 보기</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>본 포털은 각 공식 기술 블로그의 메타데이터와 원문 링크만 제공하며, 본문 저작권은 각 원작자 및 기업에 있습니다.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
